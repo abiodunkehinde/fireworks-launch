@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Fireworks</title>
+  <style>
+    body { background: #000; height: 100vh; margin: 0; position: relative; overflow: hidden; }
+    .firework { position: absolute; width: 6px; height: 6px; background: #ff6b6b; border-radius: 50%; animation: firework 1.5s ease-out infinite; }
+    @keyframes firework { 0% { transform: translateY(0) scale(1); opacity: 1; } 100% { transform: translateY(-150px) scale(0); opacity: 0; } }
+  </style>
+</head>
+<body onclick="launch()">
+  <p style="color:white;text-align:center;padding-top:20px;">Click to launch fireworks!</p>
+  <script>
+    function launch() {
+      for(let i=0; i<10; i++) {
+        const f = document.createElement('div');
+        f.className = 'firework';
+        f.style.left = Math.random()*100 + 'vw';
+        f.style.animationDelay = Math.random()*0.5 + 's';
+        document.body.appendChild(f);
+        setTimeout(() => f.remove(), 1500);
+      }
+    }
+  </script>
+</body>
+</html>
